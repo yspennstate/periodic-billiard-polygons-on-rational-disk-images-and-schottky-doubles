@@ -8,4 +8,4 @@ Let P be a rational function of degree at least two, holomorphic and univalent n
 
 Paper: [periodic-billiard-polygons-on-rational-disk-images-and-schottky-doubles.pdf](periodic-billiard-polygons-on-rational-disk-images-and-schottky-doubles.pdf)
 
-DOI: [10.5281/zenodo.25156949](https://doi.org/10.5281/zenodo.25156949)
+DOI: [10.5281/zenodo.25156948](https://doi.org/10.5281/zenodo.25156948)
