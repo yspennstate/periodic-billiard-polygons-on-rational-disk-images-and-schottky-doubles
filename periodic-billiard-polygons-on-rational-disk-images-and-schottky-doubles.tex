@@ -1,0 +1,657 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \newcommand{\cref}[1]{\refnamebykey#1\relax~\ref{#1}}
+  \def\refnamebykey#1:#2\relax{\csname crefname#1\endcsname}
+  \def\crefnamelem{Lemma}
+  \def\crefnamethm{Theorem}
+  \def\crefnamecor{Corollary}
+  \def\crefnameprop{Proposition}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Periodic billiard polygons on rational disk images and Schottky~doubles}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P$ be a rational function of degree at least two, holomorphic and univalent near the closed unit disk.
+If the image of the unit circle is strictly convex, it carries only finitely many ordered periodic billiard polygons for each fixed period $q\ge 2$.
+This includes maps with only simple poles, with no restriction on critical orbits.
+We prove a more general theorem for complex reflection equations on compact Riemann surfaces.
+It applies to strictly convex boundary components of bounded plane domains other than disks with regular $C^1$ boundary and a meromorphic Schwarz function continuous up to the boundary.
+A torus gives two such ovals with no rational parametrization.
+The key step for simple poles is to bound the squared length of each edge separately and then let one vertex approach a critical point.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 37J46, 37C25, 30F10.
+
+\noindent\textit{Keywords.} Birkhoff conjecture, periodic billiards, Schottky double, Schwarz function.
+
+\section{Introduction}
+In a strictly convex billiard, a continuous family of invariant graphs starting at forward grazing forces infinitely many periodic polygons of each sufficiently large period.
+For some tables one can rule out even an infinite set of polygons of one prescribed period.
+We do so for every strictly convex image of the unit circle under a rational map univalent near the closed disk, apart from degree one.
+
+For these images Theorems 1 and 7 of the author's earlier paper~\cite{D04} give fixed-period finiteness in the presence of a multiple pole and, for simple poles under a critical orbit condition, finiteness of one-turn perimeter maximizers in sufficiently large periods.
+At a simple pole the limiting reflection equations allow nontrivial polygons, and a comparison of total perimeters leaves individual periods open.
+We bound the squared length of each edge on the entire complex solution set.
+These bounds give a finite list of length vectors and let us use a critical point in place of a pole to exclude infinite families.
+This removes the critical orbit condition and treats all polygons at every period, in arbitrary degree.
+
+The Birkhoff conjecture asks whether integrability forces a strictly convex table to be an ellipse.
+Related rigidity results include the local theorem of Kaloshin and Sorrentino~\cite{KS} and work on centrally symmetric and nearly centrally symmetric tables by Bialy and Mironov~\cite{BM} and Kaloshin, Koudjinan and Zhang~\cite{KKZ}.
+Avila, De Simoi and Kaloshin~\cite{ADK} proved the conjecture for small perturbations of a circle, and for algebraic integrals the question was settled by Bialy and Mironov~\cite{BMalg} and Glutsyuk~\cite{GlPoly}.
+Ivrii's conjecture~\cite{Ivrii} asserts that the periodic points of a billiard map form a set of measure zero; it is known for periods three and four by Rychlik~\cite{Rychlik} and by Glutsyuk and Kudryashov~\cite{GK}.
+For the tables treated here, finiteness at every period makes the set of periodic points countable, so they satisfy Ivrii's conjecture.
+Here we impose a condition on the complex continuation of the boundary.
+It applies also to certain ovals without a rational parametrization.
+A bounded domain has a meromorphic Schwarz function exactly when it is a quadrature domain, by Aharonov and Shapiro~\cite{AS} and Gustafsson~\cite{Gus}, who related such domains to the Schottky double; see also Davis~\cite{Davis}.
+
+\subsection*{The real billiard}
+
+An ordered $q$-periodic polygon is a cyclic list with a marked initial vertex, consecutive vertices distinct, satisfying the equal-angle reflection law at every vertex.
+We include self-intersections, repeated nonconsecutive vertices and periods dividing $q$.
+For a strictly convex oval parametrized by positive arclength $s$ modulo its length $L$, let $\theta$ be the outgoing angle from the positive tangent into the table.
+A continuous family from forward grazing consists of invariant graphs
+\[
+  \theta=h(s,\lambda),\qquad 0\le\lambda\le 1,
+  \qquad h(s,0)=0,\qquad 0<h(s,\lambda)<\pi\quad(\lambda>0),
+\]
+with $h$ jointly continuous. Invariance in the interior means that the next collision and its outgoing angle lie on the same graph.
+
+\begin{theorem}\label{thm:disk}
+Let $P$ be rational of degree at least two, holomorphic and injective on a neighborhood of the closed unit disk $\overline{\mathbb D}$.
+If $P(\partial\mathbb D)$ is strictly convex, there are only finitely many ordered $q$-periodic billiard polygons on it for every $q\ge2$.
+Among strictly convex images under such maps of arbitrary positive degree, only disks admit a continuous family from forward grazing.
+\end{theorem}
+
+\subsection*{The complex equations}
+
+Let $X$ be a compact connected Riemann surface with an antiholomorphic involution $J$.
+Assume its fixed set consists of finitely many disjoint smooth closed curves separating $X$ into two connected open halves $U$ and $J(U)$.
+Suppose $z$ is a meromorphic function of degree $n\ge2$ on $X$, finite, injective and unramified on $\overline U$.
+Put
+\[
+  \Omega=z(U),\qquad w(t)=\overline{z(Jt)},\qquad D=\frac{dz}{dw}.
+\]
+Then $w$ has the same three properties on $\overline{J(U)}$.
+The poles of $z$ lie in $J(U)$ and those of $w$ in $U$.
+
+Take $q\ge2$ and $t_i\in X$, $i\in\mathbb Z/q\mathbb Z$, at which both coordinates are finite with nonzero derivatives in a local chart.
+Write $z_i=z(t_i)$, $w_i=w(t_i)$, $D_i=D(t_i)$ and require both coordinate differences along each edge to be nonzero.
+Our equations are
+\begin{equation}\label{eq:reflection}
+ S_{ij}=\frac{z_j-z_i}{w_j-w_i}\quad(j=i\pm1),\qquad
+ S_{i-1,i}S_{i,i+1}=D_i^2.
+\end{equation}
+
+\begin{theorem}\label{thm:double}
+Under these assumptions there are only finitely many ordered tuples in $X^q$ satisfying \eqref{eq:reflection} with the stated nonvanishing conditions.
+For any strictly convex image under $z$ of a component of the fixed set of $J$, the billiard in the interior of that oval has only finitely many ordered $q$-periodic polygons for every $q\ge2$ and admits no continuous family from forward grazing.
+\end{theorem}
+
+The interior of the chosen oval need not be $\Omega$.
+On the fixed set, $w=\bar z$. A nonzero real vector of direction $\alpha$ has quotient of coordinate increments $e^{2\mathrm i\alpha}$.
+Reflection in a tangent of direction $\beta$ sends $\alpha$ to $2\beta-\alpha$, giving \eqref{eq:reflection} since $D=e^{2\mathrm i\beta}$.
+Thus complex finiteness implies real finiteness.
+Reversal of traversal preserves the equations, as does swapping coordinates, which inverts all slopes.
+Independent invertible affine changes of the two coordinates multiply all slopes, including $D$, by the same constant.
+
+\begin{proof}[Deduction of the graph assertion and \cref{thm:disk} from complex finiteness]
+For an interior billiard state let the forward arclength step be the number in $(0,L)$ from the starting point to the next impact.
+It varies continuously by transversality and tends uniformly to zero at forward grazing.
+Indeed, by compactness a limiting step in $(0,L)$ would give a nontrivial tangent chord.
+A step tending to $L$ would give the backward tangent by regularity.
+
+On each graph add this step to $s$ on the real line, using step zero at $\lambda=0$.
+The resulting lifts and their $q$-fold iterates vary continuously with $(s,\lambda)$.
+At $\lambda=1$ the step has a positive minimum $c$.
+Choose $q$ with $qc>L$. At each starting $s$, the displacement after $q$ steps varies from zero to at least $qc$.
+Some parameter gives displacement $L$, and invariance returns the angle also.
+This gives a periodic polygon through every $s$, contrary to finiteness.
+
+For \cref{thm:disk} take $X$ the Riemann sphere, $Jt=1/\bar t$, $U=\mathbb D$ and $z=P$.
+An injective holomorphic map is unramified, by its local power series.
+A map of degree one holomorphic near the closed disk gives a circle as boundary, and on a circle every constant outgoing angle is preserved.
+\end{proof}
+
+\section{Projection to a vertex}
+
+A constructible subset of affine complex space is a finite union of sets specified by polynomial equations and inequations.
+
+\begin{lemma}\label{lem:project}
+The attainable values of any one parameter $t_i$ in \eqref{eq:reflection} form a finite or cofinite subset of $X$.
+This holds also with any fixed values prescribed for the squared edge lengths
+\begin{equation}\label{eq:length}
+ E_{ij}=(z_j-z_i)(w_j-w_i),\qquad j=i\pm1.
+\end{equation}
+Without such prescriptions the possible values of each $E_{ij}$ form a finite or cofinite subset of $\mathbb C$.
+\end{lemma}
+
+\begin{proof}
+First, projections of constructible sets are constructible.
+To eliminate one variable $v$, multiply all inequations together to give $Q(v)\ne0$ and split into cases fixing the degrees in $v$ of all polynomials by coefficient tests.
+If all equations vanish identically in $v$, the only test is that $Q$ is not identically zero.
+Otherwise compute the monic greatest common divisor $G$ of the nonzero equations.
+Polynomial division with branching on successive remainder degrees yields finitely many cases with all denominators nonzero on their respective cases.
+A constant $G$ gives no solution.
+For $h=\deg G>0$ a root with $Q\ne0$ exists exactly when $G$ does not divide $Q^h$, since $h$ covers every root multiplicity.
+Remainder tests after clearing denominators conclude the elimination.
+In one affine coordinate a constructible set is finite or cofinite.
+
+We next show that the triples $(z,w,D)$ at allowed parameters form a constructible subset of $\mathbb C^3$.
+Exclude from the base of $z$ the point at infinity, the critical values of $z$ and the images under $z$ of poles and critical points of $w$.
+Over any remaining $a$ form
+\begin{equation}\label{eq:fiber}
+ F(a,Y,s)=\prod_{z(t)=a}\big(Y-w(t)-sD(t)\big).
+\end{equation}
+There are $n$ local inverse branches, by the inverse function theorem and compactness.
+Their permutations preserve the coefficients in $Y,s$, which are therefore single-valued and holomorphic off the finite exceptional set.
+Near an exception every preimage lies near some point of the exceptional fiber, again by compactness.
+In suitable coordinates the map $z$ is locally a positive power, as follows by taking a holomorphic root of the unit in its expansion.
+Since $w$ and $D$ are meromorphic, the coefficients grow at most as a power of the reciprocal of the distance in a local base coordinate, using $1/a$ at infinity.
+They extend meromorphically to the sphere and are rational by subtraction of principal parts.
+
+For ordinary $a$, a triple $(a,b,c)$ occurs precisely when the polynomial $F(a,b+sc,s)$ vanishes identically in $s$.
+Indeed one of its factors must then vanish identically.
+Clearing denominators gives polynomial tests, and the finitely many allowed triples over exceptional values can be added separately.
+
+We can now project using the triples at all vertices and \eqref{eq:reflection}, with \eqref{eq:length} adjoined.
+This proves the assertion about each $E_{ij}$ and gives a constructible set of attainable triples at any one vertex, also with lengths prescribed.
+Its pullback to the allowed parameters in $X$ is finite or cofinite, since a polynomial in the three meromorphic functions either vanishes identically or has only finitely many zeros.
+Only finitely many parameters were disallowed by the individual vertex conditions.
+Every allowed preimage of a realizable triple works, as the equations use only the triple.
+\end{proof}
+
+\section{Slopes near poles}
+
+Consider a sequence of solutions of \eqref{eq:reflection} for fixed $q$.
+Pass to subsequences so that each parameter converges in $X$ and the finitely many ratios used in comparisons have limits on the sphere or the extended positive half-line.
+For positive quantities write $A\asymp B$ if the ratio is bounded above and away from zero, and $A\gg B$ if $A/B\to\infty$.
+
+Call an index \emph{polar} if its parameter tends to a pole of one coordinate.
+At this index order the coordinates as $(Z,W)$ so that $Z$ has the pole, say at $B$ and of order $e$.
+On the closed half containing $B$, the function $W$ is finite, unramified and injective.
+In the chart $u=W-W(B)$ we have
+\begin{equation}\label{eq:pole}
+ Z=c u^{-e}+O(u^{1-e}),\qquad T=\frac{dZ}{dW}=-ec u^{-e-1}(1+O(u)),\qquad c\ne0 .
+\end{equation}
+In any chosen order $(Z,W)$ denote an edge slope by $S^{Z,W}_{ij}=(Z_j-Z_i)/(W_j-W_i)$.
+Fix a traversal around the cycle. At a polar $i$ with successor $j$ set, using the order at $i$,
+\begin{equation}\label{eq:scales}
+ x_i=1/|u_i|,\qquad y_i=|S^{Z,W}_{ij}|,\qquad H_i=y_i/x_i^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:passage}
+At each polar index the two incident slope moduli in its coordinate order are comparable to $|T_i|$.
+If $e\ge2$ and $\lim y_i/|T_i|\ge1$, the successor tends to the same pole.
+\end{lemma}
+
+\begin{proof}
+Call a departure large if $y_i/|T_i|\to\infty$.
+Start with a large departure or a violation of the second assertion.
+In either case $y_i$ is at least a positive constant times $x_i^{e+1}$ and $H_i\to\infty$.
+We show that the next polar index $k$ has a large departure and satisfies
+\begin{equation}\label{eq:growth}
+ H_k\gg H_i\qquad\text{or}\qquad H_k\asymp H_i\quad\text{and}\quad x_k\gg x_i .
+\end{equation}
+
+\smallskip
+\noindent\emph{The same pole.}
+If $t_j\to B$, the initial departure is large by assumption.
+In $v=1/u$, the function $Z$ is a polynomial of degree $e$ plus a holomorphic tail in $1/v$.
+Its divided difference in $v$ is $O(\max(x_i,x_j)^{e-1})$, since the tail contributes $O(1/(x_i x_j))$ by the bounded derivative in $u$.
+Multiplication by $-v_i v_j$ converts the divided difference to one in $u$.
+If $x_j=O(x_i)$ on a subsequence, the slope would be $O(x_i^{e+1})$.
+Thus $x_j\gg x_i$, so $|Z_j-Z_i|\asymp x_j^e$ and $|W_j-W_i|\asymp1/x_i$.
+Here $k=j$, and \eqref{eq:reflection} gives
+\[
+ y_i\asymp x_i x_j^e,\qquad
+ y_j=|T_j|^2/y_i\asymp x_j^{e+2}/x_i\gg|T_j|,\qquad
+ H_j\asymp H_i.
+\]
+
+\smallskip
+\noindent\emph{Another pole.}
+At a pole of $W$ the numerator coordinate $Z$ stays bounded, so $y_i=o(x_i^e)$, impossible.
+If $t_j$ tends to a different pole of $Z$, of order $p$, then the limiting $W$-values differ by injectivity.
+This gives $y_i=O(x_i^e+x_j^p)$.
+Since $y_i\gg x_i^e$, the second term dominates, and $y_i\asymp x_j^p$.
+Consequently $y_j\asymp x_j^{p+2}\gg|T_j|$ and $H_j\asymp y_i\gg H_i$.
+
+\smallskip
+\noindent\emph{A nonpolar successor.}
+Let $t_j\to s$ with both positions finite at $s$.
+By \eqref{eq:pole} and the assumed slope bound,
+\begin{equation}\label{eq:entry}
+ |W_j-W_i|\le (1/e+o(1))|u_i|.
+\end{equation}
+For a large departure the left side is $o(|u_i|)$, and in the other case $e\ge2$.
+It follows that $W(s)=W(B)$ and $|W_j-W(s)|\asymp1/x_i$.
+Injectivity of $W$ puts $s$ on the opposite open half, where $Z$ is a local coordinate.
+Write $b_j=|Z_j-Z(s)|$. If $W-W(s)$ has order $\ell$ in that coordinate, then
+\[
+ b_j^\ell\asymp 1/x_i,\qquad |T_j|\asymp b_j^{1-\ell}\asymp x_i b_j .
+\]
+In particular $b_j$ is eventually positive.
+Writing $k$ for the successor of $j$, reflection gives
+\begin{equation}\label{eq:transfer}
+ |S^{W,Z}_{jk}|=y_i/|T_j|^2\asymp H_i/b_j^2 .
+\end{equation}
+
+Now use $(Z,W)$ for the swapped order, so $W$ is unramified and injective on the closed half containing $s$, and $b_j=|W_j-W(s)|$.
+If $k$ is nonpolar, boundedness of $Z_k$ gives $|W_k-W_j|=O(b_j^2/H_i)=o(b_j)$.
+For $t=\lim t_k$ we have $W(t)=W(s)$.
+If $t=s$, the divided difference of $Z$ in the local coordinate $W$ would be bounded, contradicting \eqref{eq:transfer}.
+Thus $t$ lies on the opposite open half, where $Z$ is a local coordinate.
+We have $|W_k-W(t)|\asymp b_j$.
+With $b_k=|Z_k-Z(t)|$, the local power expansion gives $|T_k|\asymp b_k/b_j$.
+Dividing the incoming slope modulus by $|T_k|^2$ gives the outgoing slope modulus after a further swap, comparable to $H_i/b_k^2$.
+This repeats \eqref{eq:transfer} through any intervening nonpolar indices.
+
+The next polar index occurs within $q$ steps, since the starting index is polar.
+Write $j$ for the last nonpolar index, $k$ for this polar successor, and use the order in which $W$ is injective on the closed half of the limit at $j$.
+The slope tends to infinity, so the pole at $k$ must be a pole of $Z$, say of order $p$.
+That pole belongs to the same half, so its $W$-value differs from the one at the limit of $t_j$.
+Thus
+\[
+ x_k^p\asymp H_i/b_j^2,\qquad y_k\asymp x_k^{p+2}\gg|T_k|,
+ \qquad H_k\asymp H_i/b_j^2\gg H_i .
+\]
+This proves \eqref{eq:growth} in the last case as well.
+
+Continue until returning to $i$. Each polar index has a fixed coordinate order determined by its pole, and the traversal is unchanged.
+The original $H_i$ must therefore recur. Any increase by an unbounded factor contradicts this, since all other steps preserve comparability or increase $H$.
+If there is no such increase, $x$ grows by unbounded factors around a cycle, again impossible.
+This excludes both starting possibilities.
+Applying the exclusion of large departures in each direction and using the product in \eqref{eq:reflection} gives the two-sided comparability.
+\end{proof}
+
+\section{Simple poles and individual edge lengths}
+
+Assume first that all poles of $z$, and hence of $w$, are simple.
+The estimate \eqref{eq:entry} with $e=1$ and slope ratio tending to one would allow $W_j-W(B)=o(u_i)$.
+We will only need the two-sided comparison of slopes.
+
+\begin{lemma}\label{lem:length}
+For fixed $q$ the vectors of squared edge lengths in \eqref{eq:length} take only finitely many values on the complex solution set.
+\end{lemma}
+\begin{proof}
+If one squared length is unbounded, take a sequence along which its modulus tends to infinity.
+At least one endpoint $i$ is polar after taking limits.
+Use its order $(Z,W)$ and traverse the edge toward $j$.
+By \cref{lem:passage}, $y_i\asymp x_i^2$.
+A pole of $W$ at the other endpoint would give $y_i=o(x_i)$.
+At a different pole of $Z$, distinct limiting $W$-values give $y_i=O(x_i+x_j)$, whereas the incident comparisons at the two endpoints give $y_i\asymp x_i^2\asymp x_j^2$.
+Both cases are impossible.
+At the same pole the comparisons still give $x_j\asymp x_i$.
+Thus in this case, as for a nonpolar neighbor, $|Z_j-Z_i|=O(x_i)$.
+We conclude
+\[
+ |E_{ij}|=\frac{|Z_j-Z_i|^2}{y_i}=O(1),
+\]
+a contradiction. Each bounded set of values is finite by \cref{lem:project}, and there are only $q$ entries.
+\end{proof}
+
+\begin{lemma}\label{lem:outside}
+There is a critical point $C$ of $z$ such that $z(C)\notin\Omega$.
+\end{lemma}
+\begin{proof}
+Suppose all critical values belong to $\Omega$.
+Choose concentric open round disks $B,B'$ with $\overline B\subset B'$ and $\overline{B'}\subset\Omega$.
+A homeomorphism $\phi$ of the sphere supported in $\Omega$ can carry all critical values into $B$.
+
+Indeed, move the finitely many points one at a time to unused points of $B$, fixing the others.
+For each move take a polygonal path in the connected open set $\Omega$, detouring around the other points.
+By positive clearance of the path, subdivide so that the disk about each segment midpoint of radius the segment length lies in $\Omega$ and avoids the other points.
+Rotate about the midpoint by $\pi$ up to half that radius, tapering the rotation angle continuously to zero at the disk boundary.
+This homeomorphism carries one endpoint to the other.
+Composition gives $\phi$.
+
+Now $V=\phi^{-1}(\widehat{\mathbb C}\setminus\overline B)$ is simply connected and contains no critical values.
+Over $V$ the map $z$ is a covering, since the finitely many local inverse charts account for all preimages over a sufficiently small neighborhood by compactness.
+Any inverse germ continues to one holomorphic inverse branch on $V$.
+Indeed paths lift through these charts by subdivision, and homotopic paths with common endpoints give the same lifted endpoint by subdividing a homotopy into small rectangles in evenly covered neighborhoods.
+
+On $V'=\phi^{-1}(B')\subset\Omega$ we already have the inverse taking values in $U$.
+Choose the branch over $V$ agreeing with this inverse at one point of $V\cap V'$.
+The overlap is a connected annulus, so local uniqueness makes the branches agree throughout it.
+Since $V\cup V'=\widehat{\mathbb C}$, gluing gives a holomorphic right inverse on the sphere.
+Its image in $X$ is open by local invertibility and closed by compactness.
+It must be all of $X$, forcing $n=1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of complex finiteness for simple poles]
+From infinitely many tuples, \cref{lem:length} would give infinitely many with the same vector of nonzero squared edge lengths.
+Some index $i$ takes infinitely many parameter values.
+By \cref{lem:project} let $t_i$ tend to the point $C$ of \cref{lem:outside} along such tuples.
+Since all poles are simple, $z(C)$ is finite.
+The point $C$ belongs to $J(U)$, where $w$ is finite and unramified, so $D_i\to0$.
+By \eqref{eq:reflection}, on a subsequence one incident slope $S_{ij}$ tends to zero.
+For this edge the fixed value of $E_{ij}$ gives
+\[
+ |z_j-z_i|^2=|S_{ij}|\,|E_{ij}|\longrightarrow0,\qquad
+ |w_j-w_i|^2=|E_{ij}|/|S_{ij}|\longrightarrow\infty .
+\]
+Any subsequential limit of $t_j$ is a pole of $w$, hence a point of $U$, whose $z$-value is $z(C)$.
+This contradicts $z(C)\notin z(U)$.
+\end{proof}
+
+\section{A pole of higher order}
+
+\begin{proof}[Completion of the proof of \cref{thm:double}]
+Suppose $z$ has a pole $B$ of order $e\ge2$ and there are infinitely many solutions.
+Choose an index with infinitely many parameters and use \cref{lem:project} to approach $B$ there.
+Take subsequences as in the proof of \cref{lem:passage}.
+For the indices tending to $B$ use $u=w-w(B)$, $v=1/u$, and let $R$ be the maximum of $x_i=|v_i|$ over these indices.
+
+Consider any such $i$ with $x_i/R\to1$.
+For a neighbor $j$ at another limit, \cref{lem:passage} gives $\lim |S_{ij}/D_i|<1$.
+For a neighbor tending to $B$, the divided difference in $v$ used in that lemma gives
+\begin{equation}\label{eq:average}
+ \frac{S_{ij}}{D_i}=\frac1e\sum_{\nu=1}^e(v_j/v_i)^\nu+o(1).
+\end{equation}
+Indeed the leading term $cv^e$ gives the sum after multiplying the divided difference by $-v_iv_j$ and the derivative by $-v_i^2$.
+The lower polynomial terms and the holomorphic tail contribute $O(R^e)$ to the slope, while $|D_i|\asymp R^{e+1}$.
+The limiting ratio $v_j/v_i$ has modulus at most one.
+The average in \eqref{eq:average} can have limiting modulus one only at ratio one, by equality in the triangle inequality for the first two powers.
+The two normalized incident slopes have product one, so both neighbors tend to $B$ with ratio one.
+Starting at an index attaining the maximum along a subsequence and iterating, we obtain $u_i/u_0\to1$ for every $i$.
+
+In the local chart write $z$ as a function of $u$.
+Rescale to $r_i=u_i/u_0$ and $F(r)=u_0^e z(u_0 r)$, preserving the reflection equations by affine changes.
+By the Laurent expansion these functions converge with three derivatives on a small closed disk about $1$ to $cr^{-e}$.
+The first two derivatives of the limit at $1$ are nonzero.
+Write $h_i=r_{i+1}-r_i$ and $h=\max_i|h_i|>0$, so $h\to0$.
+Taylor expansion of the two divided differences at $r_i$ gives
+\[
+ \big(F'-F''h_{i-1}/2+O(h^2)\big)
+ \big(F'+F''h_i/2+O(h^2)\big)=(F')^2.
+\]
+The uniform third derivative bound and the positive lower bound on $|F'F''|$ imply $h_i-h_{i-1}=O(h^2)$.
+As $\sum_i h_i=0$ and $q$ is fixed, every $h_i$ is $O_q(h^2)$.
+This contradicts the definition of $h$.
+\end{proof}
+
+\section{A planar criterion}
+
+A meromorphic Schwarz function here means a function $S$ meromorphic in a plane domain $G$, holomorphic near the boundary from within and continuous up to it there, such that $S(p)=\bar p$ on $\partial G$.
+
+\begin{corollary}\label{cor:planar}
+Let $G$ be a bounded connected plane domain other than a disk, with boundary a finite union of disjoint regular $C^1$ Jordan curves.
+Suppose $G$ has a meromorphic Schwarz function.
+Then the billiard inside any strictly convex boundary component has finitely many ordered $q$-periodic polygons for each $q\ge2$ and no continuous family from forward grazing.
+
+The conclusion also holds if $G$ satisfies an area quadrature identity
+\begin{equation}\label{eq:quadrature}
+ \int_G h(p)\,dA(p)=\sum_{j=1}^N\sum_{k=0}^{m_j} c_{jk} h^{(k)}(p_j)
+\end{equation}
+for every $h$ holomorphic near $\overline G$, where $dA$ is area measure, the $p_j\in G$ and $c_{jk}\in\mathbb C$ are fixed, and $m_j$ are nonnegative integers.
+\end{corollary}
+
+We include the regularity argument to make the passage to a double explicit.
+
+\begin{lemma}\label{lem:analytic}
+Under the boundary assumptions of \cref{cor:planar}, a meromorphic Schwarz function makes each boundary curve real analytic.
+\end{lemma}
+\begin{proof}
+Translate and rotate so the chosen point is $0$ and $G$ locally lies above a graph $y=\varphi(x)$ with $\varphi(0)=\varphi'(0)=0$.
+Under $z\mapsto\alpha z+\beta$ the Schwarz function transforms by $S_{\rm new}(\alpha z+\beta)=\bar\alpha S(z)+\bar\beta$.
+Take $b,c>0$ small enough that $c>\max_{[-b,b]}\varphi$ and $S$ is holomorphic in
+\[
+ V=\{x+\mathrm i y: |x|<b,\ \varphi(x)<y<c\}
+\]
+and continuous on its closure.
+For $|x|\le b/2$ put $p=x+\mathrm i\varphi(x)$ and $a_\pm=p\pm\mathrm i\delta$ with $\delta>0$ small.
+Subtracting the exterior integral at $a_-$ from Cauchy's derivative formula gives
+\[
+ 2\pi\mathrm i S'(a_+)=
+ \int_{\partial V} S(z)\big((z-a_+)^{-2}-(z-a_-)^{-2}\big)\,dz .
+\]
+One can first raise the lower graph by $\varepsilon>0$ and let $\varepsilon$ decrease to zero at fixed $\delta$.
+The three straight sides contribute $O(\delta)$ uniformly in $x$.
+On the lower graph $\Gamma$, oriented from left to right, integrate by parts using $S(z)=\bar z$.
+With $K(z)=(z-a_+)^{-1}-(z-a_-)^{-1}$ and
+$H(s+\mathrm i\varphi(s))=(1-\mathrm i\varphi'(s))/(1+\mathrm i\varphi'(s))$, we get
+\[
+ 2\pi\mathrm i S'(a_+)=\int_\Gamma H(z)K(z)\,dz+O(\delta),
+\]
+since the endpoint terms are $O(\delta)$.
+
+For $z=s+\mathrm i\varphi(s)$ we have $|s-x|\le|z-a_\pm|$ and
+$\delta\le |z-a_\pm|+\sup|\varphi'|\,|s-x|$.
+It follows that $|K(z)|\le C\delta/(\delta+|s-x|)^2$ for a fixed constant $C$.
+Its absolute integral is uniformly bounded and tends to zero outside any fixed neighborhood of $x$ in the graph parameter.
+Uniform continuity allows replacement of $H(z)$ by $H(p)$ at cost $o(1)$ uniformly in $x$.
+Closing the contour along the straight sides gives $\int_\Gamma K(z)\,dz=2\pi\mathrm i+O(\delta)$.
+Thus $S'(a_+)\to H(p)$ uniformly, which extends $S'$ continuously from within.
+
+Put $F(z)=(z+S(z))/2$ and $A(x,y)=F(x+\mathrm i(\varphi(x)+y))$ for $y\ge0$ near zero.
+We have $A(x,0)=x$, and the two partial derivatives from above extend continuously with boundary values $1$ and $\mathrm i/(1+\mathrm i\varphi'(x))$, respectively.
+For the normal derivative at the boundary this follows by integrating its continuous extension.
+Define $A(x,y)=2x-A(x,-y)$ for $y<0$.
+The values and first derivatives match, and the real derivative at zero is the identity.
+By the inverse function theorem this is a local diffeomorphism.
+It preserves the upper side near zero since the vertical derivative of its imaginary part is positive.
+Undoing the change of variables, $F$ has a holomorphic inverse $P$ on a small upper half disk, continuous on its diameter with $P(x)=x+\mathrm i\varphi(x)$.
+The function $P(\zeta)-\zeta$ has purely imaginary boundary values and extends to the lower half by negative conjugate reflection.
+This continuous extension is holomorphic by Morera's theorem, splitting triangles at the real axis and taking limits from the two sides.
+Its imaginary part on the diameter is $\varphi$, proving real analyticity.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:planar}]
+First suppose the Schwarz function exists.
+By \cref{lem:analytic} we can form the Schottky double by taking two copies of $\overline G$, the second with conjugate complex structure, and identifying corresponding boundary points.
+Indeed, invert the holomorphic extension of a regular real analytic boundary parametrization to obtain a chart taking the arc to the real axis, with the domain locally above it after a choice of orientation.
+Use the conjugate chart on the second copy.
+The transitions are holomorphic across the axis since the original transitions are real there and therefore agree with their reflected germs.
+This gives a compact connected Riemann surface with the antiholomorphic interchange $J$.
+
+Define $z$ to be $p$ on the first copy and $\overline{S(p)}$ on the second, using the same point labels $p$ from $\overline G$.
+Across the seam the functions agree continuously and are holomorphic by the triangle argument just used.
+Thus $z$ is meromorphic on the double, injective on the closed first copy and unramified there, including the seam by agreement with the first chart inverse.
+If its degree were one it would identify the double with the sphere.
+The transported involution becomes ordinary conjugation after a M\"obius change sending three fixed points to $0,1,\infty$, since composing with conjugation then gives a holomorphic sphere automorphism fixing all three.
+The original fixed set would be a generalized circle, bounded here, making $G$ a disk.
+Thus \cref{thm:double} applies.
+
+Finally assume \eqref{eq:quadrature}.
+For $a\notin\overline G$ use $h(p)=1/(a-p)$ to obtain
+\[
+ C(a)=\frac1\pi\int_G\frac{dA(p)}{a-p}=Q(a)
+\]
+with the same rational function $Q$ on all complementary components and poles only among the $p_j$.
+The integral defines a continuous function $C$ on the whole plane.
+Indeed the integral of the absolute kernel including $1/\pi$ over a disk of radius $\delta$ about its singularity is $2\delta$, and away from a fixed neighborhood of that singularity the kernel varies uniformly continuously for small changes in $a$.
+
+A disk centered at $b$ compactly contained in $G$ contributes $\overline{a-b}$ to $C(a)$ for $a$ in that disk.
+The angular average of $1/(a-b-\rho e^{\mathrm i\theta})$ equals $1/(a-b)$ for $\rho<|a-b|$ and zero for $\rho>|a-b|$ by geometric series.
+Integration with weight $2\rho\,d\rho$ gives the assertion, including zero at $a=b$, and absolute integrability permits ignoring the exceptional radius.
+The integral over the rest of $G$ is holomorphic locally in the disk by separation from the integration region.
+Hence $C(a)-\bar a$ is holomorphic throughout $G$.
+Since every boundary point is a limit of exterior points, $S(a)=Q(a)-C(a)+\bar a$ is the required meromorphic Schwarz function.
+\end{proof}
+
+\section{Two ovals without rational parametrizations}
+
+We exhibit a torus example with only simple poles.
+In the setting of \cref{thm:double} the function $w\circ(z|_U)^{-1}$ is a meromorphic Schwarz function on $\Omega$.
+Indeed $z$ has a local inverse at each boundary point on the closed half, and $w=\bar z$ there.
+Thus in the example the two ovals bound a common annular domain with such a function.
+Fix distinct sufficiently small positive $a_1,a_2,a_3$, then take $0<r<\min_j a_j$ sufficiently small.
+Let
+\[
+ X=\mathbb C^*/r^{2\mathbb Z},\qquad J[t]=[1/\bar t],\qquad
+ U=\{[t]:r<|t|<1\text{ for some representative }t\}.
+\]
+In the logarithmic coordinate $X$ is a torus with periods $2\log r$ and $2\pi\mathrm i$.
+The fixed circles of $J$ have representatives $|t|=1$ and $|t|=r$, since a fixed point satisfies $|t|^2\in r^{2\mathbb Z}$.
+The two complementary annuli are exchanged by $J$.
+Define
+\begin{equation}\label{eq:torus}
+ f(t)=\frac{t}{\prod_{j=1}^3(1-a_j t)},\qquad
+ z([t])=\sum_{k\in\mathbb Z} f(r^{2k}t).
+\end{equation}
+
+\begin{proposition}\label{prop:torus}
+The function in \eqref{eq:torus} has degree three and satisfies the hypotheses of \cref{thm:double}.
+Both fixed circles have strictly convex images.
+Neither image admits a rational parametrization, even on an arc.
+\end{proposition}
+
+\begin{proof}
+Since $f(t)=O(t)$ at zero and $f(t)=O(t^{-2})$ at infinity, the series converges normally on compact subsets away from its poles in $\mathbb C^*$.
+An index shift shows that it descends to $X$.
+In the fundamental annulus $r\le |t|<1/r$ the only poles are the three distinct simple poles $1/a_j$.
+In fact $r^2/a_j<r$ and $r^{-2}/a_j>1/r$.
+Thus $z$ has degree three and is finite near the closed half $\overline U$.
+
+On $|t|\le1$ we can take $|f'(t)-1|<1/4$ by choosing the $a_j$ small.
+The divided differences of $f$ differ from one by at most $1/4$ by integration along segments.
+The terms with $k\ge1$ have total divided difference $O(r^2)$ on that disk.
+Constants in the tail estimates may depend on the chosen $a_j$.
+Write $g(v)=f(1/v)=O(v^2)$ near zero.
+The negative terms have sum $B(1/t)$ with $B(u)=\sum_{k\ge1}g(r^{2k}u)$.
+On $|u|\le1/r$ we have $B'(u)=O(\sum_{k\ge1}r^{4k-1})=O(r^3)$.
+Hence their divided difference at $t_1,t_2$ in the closed half is $O(r^3/|t_1 t_2|)=O(r)$.
+All divided differences of $z$ there are consequently within $1/2$ of one for small $r$.
+This gives injectivity and nonvanishing derivative, including at the boundary by continuity.
+
+Uniformly on a fixed annulus about $|s|=1$ we have
+\[
+ z([s])=f(s)+O(r^2),\qquad z([rs])/r=s+O(r).
+\]
+Indeed the positive translates at $t=s,rs$ contribute $O(r^2|t|)$ and the negative ones $O(r^4/|t|^2)$, while $f(t)=t+O(t^2)$ near zero.
+Cauchy estimates give these bounds with two derivatives on the circle.
+Since $f$ tends to the identity there in $C^2$ as the $a_j$ tend to zero, both ovals after scaling are $C^2$-close to the unit circle.
+Their tangent angles have positive derivative and total turn $2\pi$ by continuity and invariance of winding number.
+Each linear height in a nonzero direction has just one maximum and one minimum, so every tangent is strictly supporting.
+
+For nonrationality take the polynomial $F(a,Y,0)$ in \eqref{eq:fiber}.
+Its coefficients are rational in $a$ and its discriminant is not identically zero.
+Indeed the three simple poles of $z$ have distinct $w$-values by injectivity on the opposite half, so the three nearby sheets have distinct $w$-values for large finite $a$.
+Suppose a pair of rational functions $(P,Q)$ of a common parameter gives infinitely many distinct pairs $(p,\bar p)$ on one oval.
+Then $P$ is nonconstant and $F(P,Q,0)=0$ identically, since it vanishes at infinitely many ordinary points.
+Off finitely many parameter values, the simple roots give a unique lift $x$ to $X$ with $z\circ x=P$, $w\circ x=Q$.
+This lift is holomorphic by the local inverse charts of $z$ and separation of the $w$-values.
+
+At a missing parameter take disjoint coordinate disks relatively compact in charts around the finite fiber of $z$ over the limiting value of $P$, possibly infinity.
+By compactness the lift of a sufficiently small punctured neighborhood lies in their union, hence in one disk by connectedness.
+Its bounded local coordinate extends by removability, giving a holomorphic map from the sphere to $X$.
+The nowhere vanishing differential $dt/t$ descends to $X$ and would pull back under this nonconstant map to a nonzero holomorphic differential on the sphere.
+This is impossible since its coefficient in the plane would be entire and $O(t^{-2})$ at infinity.
+Thus no such pair exists, which excludes rational parametrizations on real intervals or on arcs of the unit circle, where the conjugate coordinate is also rational in the parameter.
+\end{proof}
+
+There is also no constructible set containing the triples of either oval on which escape in position forces both coordinates to tend to infinity in modulus.
+Such a set would have cofinite pullback to $X$ by the argument of \cref{lem:project}.
+Approaching a pole of $z$ in that pullback keeps $w$ bounded.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can one replace univalence on a whole half of the double by a condition on finitely many fibers?
+In the proof, equal values of a coordinate force a change of half at each step of a chain whose length can grow with the period.
+\item Which rational parametrizations with poles on both sides of the unit circle have the finiteness property?
+A critical value used to specialize a vertex could then coincide with the finite coordinate of a pole on the next vertex.
+\item Can one treat Laurent polynomials with lowest exponent $-k$ and highest exponent $m$ for $2\le k<m$?
+Both coordinates have poles at the same two points, and the smaller coordinate need not distinguish the local branches.
+\item How many ordered real polygons can occur as a function of the period, the degree and the genus?
+The boundedness argument for squared lengths gives no count of their possible values.
+\item For which nonelliptic strictly convex ovals can one exclude a continuous family from forward grazing using only a partial continuation of the Schwarz function into the domain?
+The projection argument uses compactness to continue the symmetric functions of the inverse branches across every exceptional value.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak periodic-billiard-polygons-on-rational-disk-images-and-schottky-doubles}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the Birkhoff conjecture for planar billiards was taken. Results known before this work are
+those of Kaloshin and Sorrentino~\cite{KS}, Avila, De Simoi and Kaloshin~\cite{ADK}, Bialy and Mironov~\cite{BM,BMalg}, Kaloshin, Koudjinan and Zhang~\cite{KKZ}, Glutsyuk~\cite{GlPoly}, Glutsyuk and Kudryashov~\cite{GK}, Rychlik~\cite{Rychlik}, Ivrii~\cite{Ivrii}, Aharonov and Shapiro~\cite{AS}, Gustafsson~\cite{Gus}, Davis~\cite{Davis} and the author~\cite{D04}, as cited; the finiteness theorem on doubles including the unrestricted simple-pole case and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the argument using individual squared lengths and an exterior critical value, checked the extensions with assistance from auxiliary Codex agents and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the extension to compact surfaces, the inverse branch argument, the torus example and the boundary regularity argument,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[ADK]{ADK} A.~Avila, J.~De Simoi and V.~Kaloshin,
+\emph{An integrable deformation of an ellipse of small eccentricity is an ellipse},
+Ann. of Math. (2) \textbf{184} (2016), 527--558. \url{https://doi.org/10.4007/annals.2016.184.2.5}, arXiv:1412.2853.
+\bibitem[AS]{AS} D.~Aharonov and H.~S.~Shapiro,
+\emph{Domains on which analytic functions satisfy quadrature identities},
+J. Analyse Math. \textbf{30} (1976), 39--73. \url{https://doi.org/10.1007/BF02786704}.
+\bibitem[BM1]{BMalg} M.~Bialy and A.~E.~Mironov,
+\emph{Angular billiard and algebraic Birkhoff conjecture},
+Adv. Math. \textbf{313} (2017), 102--126. \url{https://doi.org/10.1016/j.aim.2017.04.001}, arXiv:1601.03196.
+\bibitem[BM2]{BM} M.~Bialy and A.~E.~Mironov,
+\emph{The Birkhoff-Poritsky conjecture for centrally-symmetric billiard tables},
+Ann. of Math. (2) \textbf{196} (2022), 389--413. \url{https://doi.org/10.4007/annals.2022.196.1.2}, arXiv:2008.03566.
+\bibitem[D]{Davis} P.~J.~Davis, \emph{The Schwarz Function and Its Applications}, Carus Math. Monogr. \textbf{17},
+Math. Assoc. America, 1974. \url{https://doi.org/10.5948/9781614440178}.
+\bibitem[G]{GlPoly} A.~Glutsyuk,
+\emph{On polynomially integrable Birkhoff billiards on surfaces of constant curvature},
+J. Eur. Math. Soc. \textbf{23} (2021), 995--1049. \url{https://doi.org/10.4171/JEMS/1027}, arXiv:1706.04030.
+\bibitem[GK]{GK} A.~Glutsyuk and Yu.~Kudryashov,
+\emph{No planar billiard possesses an open set of quadrilateral trajectories},
+J. Mod. Dyn. \textbf{6} (2012), 287--326. \url{https://doi.org/10.3934/jmd.2012.6.287}.
+\bibitem[Gu]{Gus} B.~Gustafsson, \emph{Quadrature identities and the Schottky double},
+Acta Appl. Math. \textbf{1} (1983), 209--240. \url{https://doi.org/10.1007/BF00046600}.
+\bibitem[I]{Ivrii} V.~Ya.~Ivrii,
+\emph{The second term of the spectral asymptotics for a Laplace--Beltrami operator on manifolds with boundary},
+Funct. Anal. Appl. \textbf{14} (1980), 98--106. \url{https://doi.org/10.1007/BF01086550}.
+\bibitem[KKZ]{KKZ} V.~Kaloshin, C.~E.~Koudjinan and K.~Zhang,
+\emph{Birkhoff Conjecture for Nearly Centrally Symmetric Domains},
+arXiv:2306.12301 (2023).
+\bibitem[KS]{KS} V.~Kaloshin and A.~Sorrentino,
+\emph{On the local Birkhoff conjecture for convex billiards},
+arXiv:1612.09194 (2016).
+\bibitem[R]{Rychlik} M.~R.~Rychlik,
+\emph{Periodic points of the billiard ball map in a convex domain},
+J. Differential Geom. \textbf{30} (1989), 191--205. \url{https://doi.org/10.4310/jdg/1214443290}.
+\bibitem[S]{D04} Y.~Shmalo, \emph{Finiteness of periodic trajectories in two classes of algebraic billiards},
+Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25156895}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
