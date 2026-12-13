@@ -55,8 +55,12 @@ This removes the critical orbit condition and treats all polygons at every perio
 The Birkhoff conjecture asks whether integrability forces a strictly convex table to be an ellipse.
 Related rigidity results include the local theorem of Kaloshin and Sorrentino~\cite{KS} and work on centrally symmetric and nearly centrally symmetric tables by Bialy and Mironov~\cite{BM} and Kaloshin, Koudjinan and Zhang~\cite{KKZ}.
 Avila, De Simoi and Kaloshin~\cite{ADK} proved the conjecture for small perturbations of a circle, and for algebraic integrals the question was settled by Bialy and Mironov~\cite{BMalg} and Glutsyuk~\cite{GlPoly}.
-Ivrii's conjecture~\cite{Ivrii} asserts that the periodic points of a billiard map form a set of measure zero; it is known for periods three and four by Rychlik~\cite{Rychlik} and by Glutsyuk and Kudryashov~\cite{GK}.
-For the tables treated here, finiteness at every period makes the set of periodic points countable, so they satisfy Ivrii's conjecture.
+Ivrii's conjecture~\cite{Ivrii} asserts that the periodic points of a billiard map form a set of measure zero.
+For analytic, regular, strictly convex boundaries, a class containing every table considered here, Vasil'ev~\cite{Vasilev} proved it for every period.
+For general boundaries it is known for periods three and four by Rychlik~\cite{Rychlik} and by Glutsyuk and Kudryashov~\cite{GK}, and Glutsyuk~\cite{GlOdd} excluded odd-periodic complex algebraic billiards whose mirrors avoid the isotropic points.
+Weinreich~\cite{WeinDeg,WeinFermat} studied billiards in algebraic curves through their dynamical degree and showed that for a generic algebraic curve the complex periodic points have measure zero.
+Koval~\cite{Koval} proved that a small perturbation of almost every ellipse that stays integrable near the boundary is an ellipse.
+For the tables treated here we prove the stronger statement that each period carries only finitely many periodic polygons.
 Here we impose a condition on the complex continuation of the boundary.
 It applies also to certain ovals without a rational parametrization.
 A bounded domain has a meromorphic Schwarz function exactly when it is a quadrature domain, by Aharonov and Shapiro~\cite{AS} and Gustafsson~\cite{Gus}, who related such domains to the Schottky double; see also Davis~\cite{Davis}.
@@ -600,7 +604,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the Birkhoff conjecture for planar billiards was taken. Results known before this work are
-those of Kaloshin and Sorrentino~\cite{KS}, Avila, De Simoi and Kaloshin~\cite{ADK}, Bialy and Mironov~\cite{BM,BMalg}, Kaloshin, Koudjinan and Zhang~\cite{KKZ}, Glutsyuk~\cite{GlPoly}, Glutsyuk and Kudryashov~\cite{GK}, Rychlik~\cite{Rychlik}, Ivrii~\cite{Ivrii}, Aharonov and Shapiro~\cite{AS}, Gustafsson~\cite{Gus}, Davis~\cite{Davis} and the author~\cite{D04}, as cited; the finiteness theorem on doubles including the unrestricted simple-pole case and its proof are new. Over a hundred AI
+those of Kaloshin and Sorrentino~\cite{KS}, Avila, De Simoi and Kaloshin~\cite{ADK}, Bialy and Mironov~\cite{BM,BMalg}, Kaloshin, Koudjinan and Zhang~\cite{KKZ}, Glutsyuk~\cite{GlPoly,GlOdd}, Glutsyuk and Kudryashov~\cite{GK}, Rychlik~\cite{Rychlik}, Ivrii~\cite{Ivrii}, Vasil'ev~\cite{Vasilev}, Weinreich~\cite{WeinDeg,WeinFermat}, Koval~\cite{Koval}, Aharonov and Shapiro~\cite{AS}, Gustafsson~\cite{Gus}, Davis~\cite{Davis} and the author~\cite{D04}, as cited; the finiteness theorem on doubles including the unrestricted simple-pole case and its proof are new. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -636,6 +640,11 @@ Acta Appl. Math. \textbf{1} (1983), 209--240. \url{https://doi.org/10.1007/BF000
 \bibitem[I]{Ivrii} V.~Ya.~Ivrii,
 \emph{The second term of the spectral asymptotics for a Laplace--Beltrami operator on manifolds with boundary},
 Funct. Anal. Appl. \textbf{14} (1980), 98--106. \url{https://doi.org/10.1007/BF01086550}.
+\bibitem[V]{Vasilev} D.~G.~Vasil'ev, \emph{Two-term asymptotics of the spectrum of a boundary value problem under an interior reflection of general form}, Funct. Anal. Appl. \textbf{18} (1984), 267--277. \url{https://doi.org/10.1007/BF01083689}.
+\bibitem[W1]{WeinDeg} M.~Weinreich, \emph{The dynamical degree of billiards in an algebraic curve}, J. Geom. Anal. \textbf{35} (2025). \url{https://doi.org/10.1007/s12220-024-01850-z}.
+\bibitem[W2]{WeinFermat} M.~Weinreich, \emph{Algebraic billiards in the Fermat hyperbola}, Adv. Math. \textbf{483} (2025), 110674. \url{https://doi.org/10.1016/j.aim.2025.110674}, arXiv:2406.16172.
+\bibitem[G0]{GlOdd} A.~Glutsyuk, \emph{On odd-periodic orbits in complex planar billiards}, arXiv:1309.1849.
+\bibitem[K]{Koval} I.~Koval, \emph{Local strong Birkhoff conjecture and local spectral rigidity of almost every ellipse}, arXiv:2111.12171.
 \bibitem[KKZ]{KKZ} V.~Kaloshin, C.~E.~Koudjinan and K.~Zhang,
 \emph{Birkhoff Conjecture for Nearly Centrally Symmetric Domains},
 arXiv:2306.12301 (2023).
