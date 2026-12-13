@@ -1,4 +1,4 @@
-# Periodic billiard polygons on rational disk images and Schottky~doubles
+# Periodic billiard polygons on rational disk images and Schottky doubles
 
 Yitzchak Shmalo
 
